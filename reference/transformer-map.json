@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "purpose": "Archetype B (TDM masking plan): translate a given TDM TRANSFORMER (and optional DEFINEDSET) into a Data Masker column template. Because the customer already stated intent, confidence is HIGH. Matching is case-insensitive on the transformer name; 'contains' semantics (normalise: lower-case, strip spaces). 'template' null => technique not producible by mapping-file build; propose + flag as GUI step.",
+  "map": [
+    { "transformer": "Consistent Person Given Name", "template": "Given name", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Person First Name", "template": "Given name", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Person Last Name", "template": "Family name", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Person Name", "template": "Full name", "rule_type": "Substitution", "buildable": true, "note": "or a Given+Family chain" },
+    { "transformer": "Consistent Person Full Name", "template": "Full name", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Organization Name", "template": "Organization name", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Organisation Name", "template": "Organization name", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Delivery Address", "template": "Street address", "rule_type": "Substitution", "buildable": true, "note": "use DEFINEDSET for locale (US vs UK line 1); correlated postcode dataset preferred" },
+    { "transformer": "Consistent Email Address", "template": "Email address", "rule_type": "Substitution", "buildable": true, "alt": "Row-Internal derive from name columns for full referential consistency (GUI step)" },
+    { "transformer": "Consistent Username", "template": "Random alphanumeric string", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Phone Number", "template": "Phone number", "rule_type": "Substitution", "buildable": true, "note": "region per DEFINEDSET" },
+    { "transformer": "Consistent Phone Extension", "template": "Phone number", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Account Number", "template": "Bank account number", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent National ID", "template": "Social Security number", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Local ID", "template": "Social Security number", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent PIN", "template": "Random alphanumeric string", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Unit Number", "template": "Integer", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Random Birth Date", "template": "Date of birth", "rule_type": "Substitution", "buildable": true, "note": "range configurable" },
+    { "transformer": "Random Expiry Date", "template": "Debit/credit card expiry date", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Random Date", "template": "Date", "rule_type": "Substitution", "buildable": true },
+    { "transformer": "Consistent Free Text", "template": null, "rule_type": "Search-Replace", "buildable": false, "technique": "RndOut alpha+numeric", "note": "GUI/post-processing rule" }
+  ],
+  "unmapped_action": "Never silently skip. Emit the row into the proposal with mask=review, rule_type='(none)', confidence=low, basis='Transformer not in map', and surface it in the needs-review queue."
+}

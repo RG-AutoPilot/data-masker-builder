@@ -1,0 +1,7 @@
+Schema,Table,Column,Data Type,Max Length,Nullable,Security,Masking,Notes
+dbo,Member,FullName,varchar,120,NO,High,Yes,
+dbo,Member,Email,varchar,256,YES,High,Yes,
+dbo,Member,Postcode,varchar,10,YES,Medium,Yes,
+dbo,Member,MemberNotes,nvarchar,2000,YES,Medium,Yes,free text may contain PII
+dbo,Member,MembershipCode,varchar,20,NO,Low,No,internal code - do not mask
+dbo,Member,Region,varchar,40,YES,Low,,unsure - left blank

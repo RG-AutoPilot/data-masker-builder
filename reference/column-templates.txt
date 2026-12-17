@@ -1,0 +1,38 @@
+Title
+Given name
+Family name
+Full name
+Date of birth
+Gender
+Nationality
+Occupation
+Organization name
+Password
+Passport number
+Driving license number
+Photo
+Email address
+Phone number
+Street address
+City
+State
+ZIP code
+Full address
+County
+Country
+Bank account number
+Debit/credit card number
+Debit/credit card expiry date
+Social Security number
+URL
+Bank sort code
+SWIFT-BIC
+Vehicle registration number
+MAC address
+IP address
+Integer
+Decimal
+Random alphanumeric string
+Short string
+Long string
+Date

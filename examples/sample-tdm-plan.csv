@@ -1,0 +1,7 @@
+APPROVED,TABLENAME,COLUMNNAME,TRANSFORMER,DEFINEDSET
+Y,Customer,FirstName,Consistent Person Given Name,Person - First Name
+Y,Customer,LastName,Consistent Person Last Name,Person - Last Name
+Y,Customer,Email,Consistent Email Address,
+Y,Customer,Phone,Consistent Phone Number,
+Y,Vendor,CompanyName,Consistent Organization Name,
+N,Audit,ModifiedBy,Consistent Person Name,

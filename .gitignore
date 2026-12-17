@@ -1,0 +1,15 @@
+# Run outputs can contain a real database's schema and object names: never commit them
+out*/
+logs/
+*.DMSMaskSet
+*.parfile
+masking-proposal.*
+validation-report.html
+manual-rules.md
+mapping.json
+not-proposed-columns.csv
+# Customer input sheets
+*.xlsx
+*.xls
+# Allow the bundled synthetic samples
+!examples/*.csv

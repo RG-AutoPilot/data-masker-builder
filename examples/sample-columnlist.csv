@@ -1,0 +1,15 @@
+Schema,Table,Column
+dbo,Customer,FirstName
+dbo,Customer,LastName
+dbo,Customer,EmailAddress
+dbo,Customer,Phone
+dbo,Customer,DateOfBirth
+dbo,Customer,NationalInsuranceNumber
+dbo,Customer,CreditCardNumber
+dbo,Customer,SortCode
+dbo,Customer,Occupation
+dbo,Address,AddressLine1
+dbo,Address,City
+dbo,Address,Postcode
+dbo,Orders,OrderStatus
+dbo,Orders,CustomerName

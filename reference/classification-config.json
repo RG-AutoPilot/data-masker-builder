@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "purpose": "Tunable knobs for the deterministic classifier. Ship sensible defaults; a customer (or SE) can edit this per engagement without touching code.",
+  "schema_default": "dbo",
+  "min_char_len": 5,
+  "noise_regex": "(?i)(^is[A-Z]|type$|_type|flag$|_flag|status|approv|category|\\bguid\\b|rowversion|_id$|^id$|indicator|_key$|version|sequence|ordinal)",
+  "noise_regex_note": "Deliberately does NOT include 'code' - many legitimate PII columns end in code (postcode, zipcode, sortcode). Ambiguous code columns still get caught by type/flag/status/id tokens, and a noise hit downgrades to review (keeping the suggestion visible) rather than dropping it.",
+  "exclude_types": ["bit", "uniqueidentifier", "timestamp", "rowversion", "binary", "varbinary", "image", "xml", "geography", "geometry", "hierarchyid", "sql_variant"],
+  "candidate_types": ["varchar", "nvarchar", "char", "nchar", "text", "ntext", "date", "datetime", "datetime2", "smalldatetime"],
+  "mask_flag_precedence": ["mask_flag", "classification", "security_level", "presence"],
+  "presence_means_mask": true,
+  "keep_excluded_as_disabled": true,
+  "locale_default": "auto",
+  "precision_bias": "Prefer high precision over recall: when a name matches only weakly, propose mask=review rather than mask=yes. False positives (masking a non-PII code column) damage trust in an evaluation more than a flagged miss.",
+  "confidence_to_decision": {
+    "high": "yes",
+    "medium": "yes",
+    "low": "review"
+  }
+}

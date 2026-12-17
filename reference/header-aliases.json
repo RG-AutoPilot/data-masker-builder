@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "purpose": "Detect which canonical field each customer-sheet header maps to. Headers are normalised (upper-case, strip spaces/underscores/hyphens) before matching. First alias that matches wins. This lets the ingester read Archetype A/B/C and unknown layouts. Used to build the canonical record (see reference/proposal-format.md).",
+  "fields": {
+    "schema":         ["SCHEMA", "SCHEMANAME", "OWNER", "TABLESCHEMA"],
+    "table":          ["TABLE", "TABLENAME", "MASKINGTARGETNAME", "OBJECT", "OBJECTNAME"],
+    "column":         ["COLUMN", "COLUMNNAME", "FIELD", "FIELDNAME", "ATTRIBUTE"],
+    "data_type":      ["DATATYPE", "TYPE", "SQLTYPE", "COLUMNTYPE"],
+    "max_length":     ["MAXLENGTH", "LENGTH", "SIZE", "CHARLENGTH", "CHARACTERMAXIMUMLENGTH"],
+    "nullable":       ["NULLABLE", "ISNULLABLE", "ALLOWNULL", "ALLOWSNULL"],
+    "classification": ["CLASSIFICATION", "INFORMATIONTYPE", "INFOTYPE", "SENSITIVITYLABEL", "SENSITIVITY", "TAG", "CATEGORY", "DATACLASS", "PII", "PIITYPE"],
+    "security_level": ["SECURITY", "SECURITYLEVEL", "SENSITIVITYLEVEL", "RISK", "RISKLEVEL"],
+    "transformer":    ["TRANSFORMER", "MASKINGRULE", "RULE", "MASKINGTYPE", "MASKINGTECHNIQUE"],
+    "defined_set":    ["DEFINEDSET", "SUBTYPE", "DATASET", "DEFINEDSETTARGETCOLUMN"],
+    "mask_flag":      ["MASKING", "MASK", "APPROVED", "INCLUDE", "OBFUSCATE", "TOBEMASKED", "MASKYN"],
+    "notes":          ["NOTES", "NOTE", "COMMENT", "COMMENTS", "REMARKS"],
+    "related_parent_table":  ["RELATEDPARENTTABLE", "PARENTTABLE"],
+    "related_parent_column": ["RELATEDPARENTCOLUMNNAME", "PARENTCOLUMN", "RELATEDPARENTKEY"],
+    "related_child_key":     ["RELATEDCHILDKEY", "CHILDKEY", "FOREIGNKEY", "FK"]
+  },
+  "mask_flag_truthy": ["Y", "YES", "TRUE", "1", "MASK", "X", "✓"],
+  "mask_flag_falsy":  ["N", "NO", "FALSE", "0", "SKIP", "EXCLUDE", "DONOTMASK", "DON'TMASK"],
+  "note": "OBFUSCATE and MASKING can co-exist in one sheet (Archetype C) with different meaning per customer. Precedence for the mask decision is defined in reference/proposal-format.md and is configurable in classification-config.json (mask_flag_precedence)."
+}
